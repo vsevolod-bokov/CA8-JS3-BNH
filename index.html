@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bear Ninja Hunter V3</title>
+    <meta name="author" content="Vsevolod Bokov">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<script>
+// make choices array
+const choices = ['bear', 'ninja', 'hunter'];
+
+// play again bool
+let playAgain = true;
+
+// confirmation messages to be changed later
+let playerTypeConf = "TBD";
+let computerTypeConf = "TBD";
+let result = "TBD";
+
+// game loop
+do {
+
+  // ask and assign player name
+    let playerNameInput = prompt('Welcome to Bear, Hunter, Ninja! Please enter your name to get started: ');
+  
+  // validation loop if hit cancel or ok with empty input
+    while (playerNameInput == null || playerNameInput == '') {
+      if (playerNameInput == null) {
+        playerNameInput = prompt('You clicked cancel. Please enter a name:');
+      }
+      else if (playerNameInput == '') {
+        playerNameInput = prompt('You clicked ok with no value. Please enter a name:');
+      }
+  }
+
+  // make name uppercase
+  let playerName = playerNameInput.toUpperCase();
+
+  // show player name confirmation message
+    alert(`Hi ${playerName}! Let\'s play!!`);
+
+// ask and assign player type
+    let playerTypeInput = prompt('Who are you: bear, ninja, or hunter?');
+
+  // validation looop - if hit cancel or empty ok or invalid player type
+    while (playerTypeInput == null || playerTypeInput == '' || (playerTypeInput.toLowerCase() != "bear" && playerTypeInput.toLowerCase() != "ninja" && playerTypeInput.toLowerCase() != "hunter")) {
+
+      if (playerTypeInput == null) {
+        playerTypeInput = prompt('You clicked cancel. Please enter bear, ninja, or hunter:');
+      }
+      else if (playerTypeInput == '') {
+        playerTypeInput = prompt('You clicked ok with no value. Please enter bear, ninja, or hunter:');
+      }
+      else {
+        playerTypeInput = prompt('That was not bear, ninja, or hunter. Please pick one:');
+      }
+    }
+  
+    // make player choice lower case with new variable
+    let playerType = playerTypeInput.toLowerCase();
+
+  // modified random number code from guessing game quiz on canvas - from 0 to 2
+  // assign computers character type to a the random number
+    computerNumber = Math.floor(Math.random() * choices.length);
+
+  // init non-numeric version of computer's player type - changed later
+    let computerType = "TBD";
+
+  // traverse and assign every array value to computerType till "i" matches computerNumberType
+  for (i=0; i<=computerNumber; i++) {
+      computerType = choices[computerNumber];
+    }
+
+  // store confirmation messages to variables used later in html paragraph and in console
+    playerTypeConf = `${playerName}, you picked ${playerType}!`;
+    computerTypeConf = `The computer chose ${computerType}!`;
+
+  // create variable named combination, default to 0 (will change based on logic below)
+    let combination = 0;
+
+  // if else statements
+    if (playerType == "bear" && computerType == "bear") {
+      combination = 1;
+    }
+
+    else if (playerType == "ninja" && computerType == "ninja") {
+      combination = 2;
+    }
+
+    else if (playerType == "hunter" && computerType == "hunter") {
+      combination = 3;
+    }
+
+    else if (playerType == "bear" && computerType == "ninja") {
+      combination = 4;
+    }
+
+    else if (playerType == "ninja" && computerType == "hunter") {
+      combination = 5;
+    }
+
+    else if (playerType == "hunter" && computerType == "bear") {
+      combination = 6;
+    }
+
+    else if (playerType == "hunter" && computerType == "ninja") {
+      combination = 7;
+    }
+
+    else if (playerType == "bear" && computerType == "hunter") {
+      combination = 8;
+    }
+
+    else if (playerType == "ninja" && computerType == "bear") {
+      combination = 9;
+    }
+
+    else {
+      combination = 0; // default value - user entered something other than bear, ninja, or hunter
+    }
+
+  // create and assign final resulting message
+    result = 'Invalid result.' // default message - accounts for user inputs other than bear, ninja, hunter
+
+  // switch logic
+    switch (combination) {
+    case 1:
+    result = 'It was a tie!';
+    break;
+
+    case 2:
+    result = 'It was a tie!';
+    break;
+
+    case 3:
+    result = 'It was a tie!';
+    break;
+
+    case 4:
+    result = 'You won, computer lost!';
+    break;
+
+    case 5:
+    result = 'You won, computer lost!';
+    break;
+
+    case 6:
+    result = 'You won, computer lost!';
+    break;
+
+    case 7:
+    result = 'You lost, computer won!';
+    break;
+
+    case 8:
+    result = 'You lost, computer won!';
+    break;
+
+    case 9:
+    result = 'You lost, computer won!';
+    break;
+
+    // default case accounts for case 0 aka combination = 0
+    // they entered something other than allowed
+    default:
+    result = 'Invalid result.'; 
+    break;
+    }
+
+  // log results
+    console.log(playerTypeConf); // log user player type
+    console.log(computerTypeConf); // log computer player type
+    console.log(result); // log winner/loser results
+
+  // ask to play again
+  let playAgainInput = prompt(""+result+" Would you like to play again? Y/N:");
+
+  // validation loop
+  while (playAgainInput == null || playAgainInput == '') {
+
+      if (playAgainInput == null) {
+        playAgainInput = prompt('You clicked cancel. Please enter Y or N:');
+      }
+      if (playAgainInput == '') {
+        playAgainInput = prompt('You clicked ok with no value. Please enter Y or N:');
+      }
+  }
+
+  // make upper case Y/N
+  let playAgainChoice = playAgainInput.toUpperCase();
+
+  if (playAgainChoice == "Y") {
+    playAgain = true;
+  }
+  else {
+    playAgain = false;
+  }
+
+} while (playAgain);
+
+
+</script>
+
+<!-- single paragraph for 3 lines of text: player type, computer type, and won/lost result-->
+<p id="playercomputerconf">To be replaced by JS variables.</p>
+
+<!-- added 3 br tags to create empty line of space between printed confirmation values-->
+<script>
+  document.getElementById("playercomputerconf").innerHTML = playerTypeConf + '<br><br>' + computerTypeConf + '<br><br>' + result;
+</script>
+</body>
+</html>
